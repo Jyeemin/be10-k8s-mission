@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service   # 대표번호 이름
+spec:
+  type: ClusterIP
+  selector:
+    app: nginx          # 연결할 Pod의 이름표
+  ports:
+  - port: 80            # Service가 받는 포트
+    targetPort: 80      # Pod로 넘기는 포트
